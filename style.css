@@ -1,0 +1,160 @@
+/* Simple shop theme - works on plain HTML elements, no template changes needed */
+
+:root {
+  --ink: #2b2140;
+  --muted: #6b6280;
+  --bg: #fff8f0;
+  --card: #ffffff;
+  --line: #f0e3d6;
+  --brand: #6c3df4;
+  --brand-dark: #5028c9;
+  --accent: #ff9f1c;
+  --pink: #ff4d8d;
+  --teal: #1fbfa6;
+  --danger: #e63946;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 20px 40px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+/* Keep page content in a readable column */
+body > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
+
+h1, h2, h3 { line-height: 1.25; margin: 1.2em 0 0.5em; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.4rem; }
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Navigation bar (works if you use <nav> or <header>) */
+nav, header {
+  max-width: none;
+  margin: 0 -20px 24px;
+  padding: 14px 20px;
+  background: linear-gradient(90deg, var(--brand), var(--pink));
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+nav a, header a { color: #fff; font-weight: 500; }
+nav a:hover, header a:hover { color: var(--accent); text-decoration: none; }
+nav form, header form { display: inline; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; max-width: none; }
+
+/* Product cards (class names common in templates; plain <li> in main lists too) */
+.product, .card, .item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+main ul { list-style: none; padding: 0; }
+main li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+/* Forms */
+form {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  margin: 14px auto;
+  max-width: 480px;
+}
+label { display: block; font-weight: 600; margin: 10px 0 4px; }
+input[type="text"], input[type="password"], input[type="search"],
+input[type="email"], input[type="number"], textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+input:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Buttons */
+button, input[type="submit"] {
+  background: linear-gradient(90deg, var(--brand), var(--pink));
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+button:hover, input[type="submit"]:hover { filter: brightness(1.1); }
+
+/* Tables (cart, orders) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: #efe8ff; color: var(--brand-dark); font-size: 0.9rem; }
+tr:last-child td { border-bottom: 0; }
+
+/* Flash messages */
+.flash, .alert, .message, .flashes li {
+  background: #fff1d6;
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin: 12px auto;
+}
+
+hr { border: 0; border-top: 1px solid var(--line); margin: 20px auto; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+  th, td { padding: 8px; font-size: 0.9rem; }
+}
+
+/* Product grid + colourful cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.grid .card { margin-bottom: 0; }
+.card { border-top: 4px solid var(--brand); }
+.grid .card:nth-child(4n+2) { border-top-color: var(--pink); }
+.grid .card:nth-child(4n+3) { border-top-color: var(--teal); }
+.grid .card:nth-child(4n+4) { border-top-color: var(--accent); }
+.card h3 { margin-top: 0; }
+.card p { color: var(--pink); font-weight: 700; font-size: 1.1rem; }
+.card a {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.card a:hover { text-decoration: none; filter: brightness(1.08); }
+.card:hover { box-shadow: 0 6px 18px rgba(108, 61, 244, 0.15); }
